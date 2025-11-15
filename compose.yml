@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: ./app/Dockerfile
+    environment:
+      - INNGEST_DEV=1
+      - INNGEST_BASE_URL=http://inngest:8288
+    ports:
+      - '8080:8080'
+  inngest:
+    image: inngest/inngest:v0.27.0
+    command: 'inngest dev -u http://app:8080/api/inngest -v'
+    ports:
+      - '8288:8288'
+    depends_on:
+      - app
